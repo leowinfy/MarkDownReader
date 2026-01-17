@@ -1,0 +1,16 @@
+{
+  "name": "markdown-reader-index-generator",
+  "version": "1.0.0",
+  "description": "MarkDownReader - 自动生成Markdown文件索引工具",
+  "main": "generate-index.js",
+  "scripts": {
+    "generate": "node generate-index.js"
+  },
+  "keywords": [
+    "markdown",
+    "index",
+    "generator"
+  ],
+  "author": "leowinfy",
+  "license": "MIT"
+}

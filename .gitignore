@@ -1,0 +1,22 @@
+# Node.js
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# 数据文件（自动生成）
+data/index.json
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 日志
+*.log

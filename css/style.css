@@ -1,0 +1,642 @@
+/**
+ * MarkDownReader 样式表
+ * 开发者：leowinfy
+ * 版本：v1.0.0
+ */
+
+/* ===== CSS变量定义 ===== */
+:root {
+    /* 主色调 - 浅色系 */
+    --primary-color: #007bff;
+    --primary-light: #e7f1ff;
+    --primary-dark: #0056b3;
+    --secondary-color: #6c757d;
+
+    /* 背景色 - 日间模式 */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #e9ecef;
+
+    /* 文字颜色 - 日间模式 */
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --text-light: #adb5bd;
+
+    /* 边框颜色 */
+    --border-color: #dee2e6;
+    --border-light: #e9ecef;
+
+    /* 阴影 */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+
+    /* 间距 */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* 字体 */
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+    --font-size-base: 16px;
+    --font-size-sm: 14px;
+    --font-size-lg: 18px;
+
+    /* 过渡 */
+    --transition: all 0.3s ease;
+
+    /* 布局 */
+    --header-height: 60px;
+    --footer-height: 50px;
+    --catalog-width: 450px;
+}
+
+/* ===== 夜间模式CSS变量 ===== */
+:root[data-theme="dark"] {
+    /* 主色调 - 夜间模式 */
+    --primary-color: #4dabf7;
+    --primary-light: #1a1a2e;
+    --primary-dark: #339af0;
+    --secondary-color: #868e96;
+
+    /* 背景色 - 夜间模式 */
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-tertiary: #0f3460;
+
+    /* 文字颜色 - 夜间模式 */
+    --text-primary: #e9ecef;
+    --text-secondary: #adb5bd;
+    --text-light: #6c757d;
+
+    /* 边框颜色 - 夜间模式 */
+    --border-color: #3a3a5a;
+    --border-light: #2a2a4a;
+
+    /* 阴影 - 夜间模式 */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== 全局样式 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: var(--font-size-base);
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== 顶部导航栏 ===== */
+.header {
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.logo h1 {
+    font-size: var(--font-size-lg);
+    color: var(--primary-color);
+    white-space: nowrap;
+}
+
+.logo .version {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+/* 头部操作按钮 */
+.header-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.header-actions button {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.header-actions button:hover {
+    background: var(--primary-light);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.header-actions button .icon {
+    font-size: 1.2em;
+}
+
+/* 夜间模式按钮特殊样式 */
+.btn-theme .icon {
+    transition: var(--transition);
+}
+
+:root[data-theme="dark"] .btn-theme .icon {
+    content: "☀️";
+}
+
+/* ===== 目录弹窗遮罩 ===== */
+.catalog-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 900;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.catalog-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* ===== 目录弹窗面板 ===== */
+.catalog-panel {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: var(--catalog-width);
+    max-width: 95vw;
+    height: 100vh;
+    background: var(--bg-primary);
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.catalog-panel.active {
+    right: 0;
+}
+
+.catalog-header {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.catalog-header h2 {
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-close:hover {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.catalog-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing-sm);
+}
+
+/* 目录弹窗滚动条 */
+.catalog-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.catalog-content::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+.catalog-content::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+.catalog-content::-webkit-scrollbar-thumb:hover {
+    background: var(--text-light);
+}
+
+/* ===== 主体容器 ===== */
+.main-container {
+    flex: 1;
+    width: 100%;
+}
+
+/* ===== 首页：文档目录列表 ===== */
+.home-page {
+    min-height: calc(100vh - var(--header-height) - var(--footer-height));
+}
+
+.home-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.page-header .subtitle {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+}
+
+/* ===== 目录列表 ===== */
+.directory-list {
+    background: var(--bg-primary);
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    padding: var(--spacing-md);
+}
+
+.dir-list {
+    list-style: none;
+}
+
+.dir-item {
+    margin-bottom: var(--spacing-xs);
+}
+
+.dir-item > a {
+    display: flex;
+    align-items: flex-start;
+    padding: var(--spacing-sm);
+    color: var(--text-primary);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: var(--transition);
+    border-left: 3px solid transparent;
+}
+
+.dir-item > a:hover {
+    background: var(--bg-secondary);
+    border-left-color: var(--primary-color);
+}
+
+.dir-item.active > a {
+    background: var(--primary-light);
+    border-left-color: var(--primary-color);
+    font-weight: 500;
+}
+
+.dir-icon {
+    margin-right: var(--spacing-sm);
+    font-size: 1.3em;
+    flex-shrink: 0;
+}
+
+.dir-icon.file::before {
+    content: "📄";
+}
+
+.dir-icon.directory::before {
+    content: "📁";
+}
+
+.dir-icon.directory.open::before {
+    content: "📂";
+}
+
+.dir-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.dir-name {
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 4px;
+    word-break: break-word;
+    white-space: normal;
+    line-height: 1.4;
+}
+
+.dir-title {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    display: block;
+    word-break: break-word;
+    white-space: normal;
+    line-height: 1.3;
+}
+
+/* 子目录缩进 */
+.subdirectory {
+    margin-left: var(--spacing-lg);
+    padding-left: var(--spacing-md);
+    border-left: 2px solid var(--border-light);
+}
+
+/* ===== 阅读页面 ===== */
+.reader-page {
+    min-height: calc(100vh - var(--header-height) - var(--footer-height));
+    background: var(--bg-secondary);
+    padding: var(--spacing-lg) var(--spacing-md);
+}
+
+/* ===== Vditor容器 ===== */
+.vditor-container {
+    background: var(--bg-primary);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+    min-height: auto;
+}
+
+/* 覆盖Vditor默认样式 - 纯预览模式 */
+.vditor-container * {
+    box-sizing: border-box;
+}
+
+/* Vditor预览内容样式 */
+.vditor-container .vditor {
+    border: none !important;
+}
+
+.vditor-container .vditor-content {
+    padding: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+/* 确保预览内容占满整个容器 */
+.vditor-container .vditor-preview {
+    width: 100% !important;
+}
+
+/* 隐藏可能存在的编辑器相关元素 */
+.vditor-container .vditor-toolbar,
+.vditor-container .vditor-ir,
+.vditor-container .vditor-sv {
+    display: none !important;
+}
+
+/* ===== Vditor夜间模式支持 ===== */
+:root[data-theme="dark"] .vditor-container {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .vditor-container .vditor-reset {
+    color: var(--text-primary);
+    background-color: transparent;
+}
+
+:root[data-theme="dark"] .vditor-container h1,
+:root[data-theme="dark"] .vditor-container h2,
+:root[data-theme="dark"] .vditor-container h3,
+:root[data-theme="dark"] .vditor-container h4,
+:root[data-theme="dark"] .vditor-container h5,
+:root[data-theme="dark"] .vditor-container h6 {
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .vditor-container p,
+:root[data-theme="dark"] .vditor-container li,
+:root[data-theme="dark"] .vditor-container td {
+    color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .vditor-container a {
+    color: var(--primary-color);
+}
+
+:root[data-theme="dark"] .vditor-container blockquote {
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .vditor-container code,
+:root[data-theme="dark"] .vditor-container pre {
+    background-color: var(--bg-tertiary) !important;
+    color: var(--text-primary);
+}
+
+/* 夜间模式表格样式 - 全面覆盖 */
+:root[data-theme="dark"] .vditor-container table,
+:root[data-theme="dark"] .vditor-container .vditor-reset table,
+:root[data-theme="dark"] .vditor-container .vditor-reset > table {
+    border-color: var(--border-color) !important;
+    background-color: var(--bg-secondary) !important;
+}
+
+:root[data-theme="dark"] .vditor-container table thead,
+:root[data-theme="dark"] .vditor-container .vditor-reset table thead,
+:root[data-theme="dark"] .vditor-container table tbody,
+:root[data-theme="dark"] .vditor-container .vditor-reset table tbody {
+    background-color: var(--bg-secondary) !important;
+}
+
+:root[data-theme="dark"] .vditor-container table tr,
+:root[data-theme="dark"] .vditor-container .vditor-reset table tr {
+    background-color: var(--bg-secondary) !important;
+}
+
+:root[data-theme="dark"] .vditor-container table tr:hover,
+:root[data-theme="dark"] .vditor-container .vditor-reset table tr:hover {
+    background-color: var(--bg-tertiary) !important;
+}
+
+:root[data-theme="dark"] .vditor-container table th,
+:root[data-theme="dark"] .vditor-container table td,
+:root[data-theme="dark"] .vditor-container .vditor-reset table th,
+:root[data-theme="dark"] .vditor-container .vditor-reset table td {
+    border-color: var(--border-color) !important;
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+}
+
+:root[data-theme="dark"] .vditor-container table th,
+:root[data-theme="dark"] .vditor-container .vditor-reset table th {
+    background-color: var(--bg-tertiary) !important;
+}
+
+:root[data-theme="dark"] .vditor-container table tr:nth-child(even),
+:root[data-theme="dark"] .vditor-container .vditor-reset table tr:nth-child(even) {
+    background-color: var(--bg-secondary) !important;
+}
+
+:root[data-theme="dark"] .vditor-container table tbody tr,
+:root[data-theme="dark"] .vditor-container .vditor-reset table tbody tr {
+    background-color: var(--bg-secondary) !important;
+}
+
+:root[data-theme="dark"] .vditor-container hr {
+    border-color: var(--border-color);
+}
+
+/* ===== 加载状态 ===== */
+.loading {
+    text-align: center;
+    padding: var(--spacing-xl);
+    color: var(--text-secondary);
+    font-size: var(--font-size-base);
+}
+
+/* ===== 页脚 ===== */
+.footer {
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+    padding: var(--spacing-md) 0;
+    margin-top: auto;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    text-align: center;
+}
+
+.footer-content p {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.footer-content p:last-child {
+    margin-bottom: 0;
+}
+
+.author,
+.version-info {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+/* ===== 响应式设计 ===== */
+
+/* 平板设备 */
+@media (max-width: 768px) {
+    .home-content {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .catalog-panel {
+        width: 80%;
+        max-width: 320px;
+    }
+
+    .vditor-content {
+        padding: var(--spacing-sm) var(--spacing-md) !important;
+    }
+}
+
+/* 移动设备 */
+@media (max-width: 480px) {
+    .header-container {
+        padding: 0 var(--spacing-sm);
+    }
+
+    .logo h1 {
+        font-size: var(--font-size-base);
+    }
+
+    .logo .version {
+        display: none;
+    }
+
+    .header-actions button .text {
+        display: none;
+    }
+
+    .page-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .home-content {
+        padding: var(--spacing-md) var(--spacing-sm);
+    }
+
+    .directory-list {
+        padding: var(--spacing-sm);
+    }
+
+    .dir-item > a {
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .catalog-panel {
+        width: 95%;
+    }
+}
